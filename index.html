@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Quiz Game</title>
+    <!-- Feature: Linking CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <main class="app-container glass-panel">
+        
+        <!-- Screen 1: Welcome Screen -->
+        <!-- Feature: Start screen with Difficulty Levels -->
+        <section id="welcome-screen" class="screen active">
+            <h1 class="title">Ultimate Quiz Game</h1>
+            <p class="subtitle">Test your knowledge across multiple categories!</p>
+            
+            <div class="difficulty-selection">
+                <h3>Select Difficulty</h3>
+                <div class="difficulty-buttons">
+                    <button class="btn btn-outline" data-difficulty="easy">Easy</button>
+                    <button class="btn btn-outline active" data-difficulty="medium">Medium</button>
+                    <button class="btn btn-outline" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn btn-primary btn-large">Start Game</button>
+            <button id="view-leaderboard-btn" class="btn btn-text">View Leaderboard</button>
+        </section>
+
+        <!-- Screen 2: Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <header class="quiz-header">
+                <!-- Feature: Score Tracking display -->
+                <div class="score-display">
+                    Score: <span id="current-score">0</span>
+                </div>
+                <!-- Feature: Timer per question display -->
+                <div class="timer-display">
+                    Time: <span id="time-left">15</span>s
+                </div>
+            </header>
+
+            <div class="question-container">
+                <h2 id="question-text">Question goes here?</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be dynamically injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <div class="progress-text">Question <span id="current-question-num">1</span>/<span id="total-questions-num">10</span></div>
+                <!-- Feature: 50:50 Lifeline (Additional Feature) -->
+                <button id="lifeline-btn" class="btn btn-secondary">50:50 Lifeline</button>
+            </div>
+        </section>
+
+        <!-- Screen 3: Results Screen -->
+        <section id="result-screen" class="screen hidden">
+            <h1 class="title">Game Over!</h1>
+            
+            <div class="final-score-container">
+                <h2>Your Score</h2>
+                <!-- Feature: Final Score display -->
+                <div class="massive-score" id="final-score">0</div>
+            </div>
+
+            <div class="leaderboard-submission">
+                <p>Save your score to the leaderboard!</p>
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
+                <button id="save-score-btn" class="btn btn-primary">Save Score</button>
+            </div>
+
+            <button id="restart-btn" class="btn btn-outline">Play Again</button>
+        </section>
+
+        <!-- Screen 4: Leaderboard Screen -->
+        <!-- Feature: Leaderboard (file-based via localStorage) -->
+        <section id="leaderboard-screen" class="screen hidden">
+            <h1 class="title">Leaderboard</h1>
+            
+            <div class="leaderboard-container">
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Score</th>
+                            <th>Difficulty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard entries will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <button id="back-to-home-btn" class="btn btn-primary">Back to Home</button>
+        </section>
+
+    </main>
+
+    <!-- Feature: Linking JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
